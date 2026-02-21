@@ -13,28 +13,12 @@ An MCP server that provides tools to collect a person's public online presence d
 
 ## Setup
 
-```bash
-git clone https://github.com/muratcakmak/online-audit.git
-cd online-audit
-npm install
-```
-
-### API Keys Needed
-
-- **Serper** — [serper.dev](https://serper.dev) (Google search)
-- **ScrapeDo** — [scrape.do](https://scrape.do) (web scraping)
-- **Reddit** — [reddit.com/prefs/apps](https://www.reddit.com/prefs/apps) (Reddit API)
-
-## Usage
-
-Add to your `.mcp.json` (Claude Code) or MCP client config:
-
 ```json
 {
   "mcpServers": {
     "online-audit": {
       "command": "npx",
-      "args": ["tsx", "/absolute/path/to/online-audit/src/server.ts"],
+      "args": ["online-audit"],
       "env": {
         "SERPER_API_KEY": "your-key",
         "SCRAPEDO_API_KEY": "your-key",
@@ -46,5 +30,13 @@ Add to your `.mcp.json` (Claude Code) or MCP client config:
 }
 ```
 
-Then ask your LLM:
+### API Keys
+
+- **Serper** — [serper.dev](https://serper.dev) (Google search)
+- **ScrapeDo** — [scrape.do](https://scrape.do) (web scraping)
+- **Reddit** — [reddit.com/prefs/apps](https://www.reddit.com/prefs/apps) (Reddit API)
+
+## Usage
+
+Ask your LLM:
 > "Audit the online presence of Jane Doe. Her GitHub is janedoe and search LinkedIn for her."

@@ -1,17 +1,33 @@
 {
   "name": "online-audit",
   "version": "1.0.0",
+  "description": "MCP server for auditing a person's public online presence — Google search, GitHub, Reddit, web scraping",
   "type": "module",
+  "bin": {
+    "online-audit": "src/server.ts"
+  },
   "scripts": {
     "start": "tsx src/server.ts"
   },
+  "keywords": ["mcp", "online-presence", "audit", "github", "reddit", "scraping"],
+  "author": "muratcakmak",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/muratcakmak/online-audit.git"
+  },
+  "files": [
+    "src/**/*.ts",
+    "package.json",
+    "README.md"
+  ],
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.12.1",
-    "dotenv": "^16.4.7"
+    "dotenv": "^16.4.7",
+    "tsx": "^4.19.0"
   },
   "devDependencies": {
     "typescript": "^5.7.0",
-    "tsx": "^4.19.0",
     "@types/node": "^22.10.0"
   }
 }
