@@ -6,7 +6,6 @@ import { searchGoogle } from './tools/search-google.js';
 import { getGithubProfile } from './tools/github-profile.js';
 import { scrapePage } from './tools/scrape-page.js';
 import { getRedditUser } from './tools/reddit-user.js';
-import { generateReport } from './tools/generate-report.js';
 
 const server = new McpServer({
   name: 'online-audit',
@@ -65,23 +64,6 @@ server.tool(
       return { content: [{ type: 'text', text: result.formatted }] };
     } catch (e: any) {
       return { content: [{ type: 'text', text: `Error: ${e.message}` }], isError: true };
-    }
-  },
-);
-
-server.tool(
-  'generate_report',
-  'Generate a scored audit report from collected online presence data. Call this after collecting data from other tools. Scores across: Discoverability, Consistency, Professional Signal, Content Quality, Technical Presence, Gaps.',
-  {
-    name: z.string().describe('Person\'s name'),
-    collected_data: z.string().describe('All collected data concatenated as text (paste output from other tools)'),
-  },
-  async ({ name, collected_data }) => {
-    try {
-      const { markdown } = await generateReport(name, collected_data);
-      return { content: [{ type: 'text', text: markdown }] };
-    } catch (e: any) {
-      return { content: [{ type: 'text', text: `Error generating report: ${e.message}` }], isError: true };
     }
   },
 );

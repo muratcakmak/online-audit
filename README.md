@@ -1,6 +1,6 @@
 # Online Presence Audit — MCP Server
 
-An MCP server that gives Claude (or any MCP client) tools to collect and analyze a person's public online presence, then generate a scored audit report with actionable recommendations.
+An MCP server that provides tools to collect a person's public online presence data. The LLM client (Claude, etc.) orchestrates the tools and synthesizes the audit report itself.
 
 ## Tools
 
@@ -10,59 +10,41 @@ An MCP server that gives Claude (or any MCP client) tools to collect and analyze
 | `get_github_profile` | GitHub public profile, bio, top repos, stars, languages |
 | `scrape_page` | Scrape any public web page via ScrapeDo (blogs, portfolios, etc.) |
 | `get_reddit_user` | Reddit profile, karma, active subreddits, recent activity |
-| `generate_report` | LLM-powered scored audit report (Discoverability, Consistency, Professional Signal, Content Quality, Technical Presence, Gaps) |
 
 ## Setup
 
 ```bash
+git clone https://github.com/muratcakmak/online-audit.git
+cd online-audit
 npm install
-cp .env.example .env
-# Fill in your API keys in .env
 ```
 
-### Required API Keys
+### API Keys Needed
 
 - **Serper** — [serper.dev](https://serper.dev) (Google search)
 - **ScrapeDo** — [scrape.do](https://scrape.do) (web scraping)
-- **OpenRouter** — [openrouter.ai](https://openrouter.ai) (LLM for report generation)
 - **Reddit** — [reddit.com/prefs/apps](https://www.reddit.com/prefs/apps) (Reddit API)
 
-## Usage with Claude Code
+## Usage
 
-Add to your `.mcp.json`:
+Add to your `.mcp.json` (Claude Code) or MCP client config:
 
 ```json
 {
   "mcpServers": {
     "online-audit": {
       "command": "npx",
-      "args": ["tsx", "src/server.ts"],
-      "cwd": "/path/to/online-audit",
+      "args": ["tsx", "/absolute/path/to/online-audit/src/server.ts"],
       "env": {
-        "OPENROUTER_API_KEY": "your-key",
         "SERPER_API_KEY": "your-key",
         "SCRAPEDO_API_KEY": "your-key",
         "REDDIT_CLIENT_ID": "your-id",
-        "REDDIT_CLIENT_SECRET": "your-secret",
-        "RESEARCH_MODEL": "x-ai/grok-4.1-fast"
+        "REDDIT_CLIENT_SECRET": "your-secret"
       }
     }
   }
 }
 ```
 
-Then ask Claude:
+Then ask your LLM:
 > "Audit the online presence of Jane Doe. Her GitHub is janedoe and search LinkedIn for her."
-
-Claude will call the tools to collect data, then generate a scored report.
-
-## Scoring Dimensions
-
-Each dimension is scored 1-10 with specific recommendations:
-
-1. **Discoverability** — Search visibility, owning page 1 of Google
-2. **Consistency** — Cross-platform coherence (name, photo, bio)
-3. **Professional Signal** — Credibility and expertise markers
-4. **Content Quality** — Quality of posts, repos, articles
-5. **Technical Presence** — GitHub activity, open source, technical writing
-6. **Gaps** — Missing platforms or signals for their industry
